@@ -1,6 +1,6 @@
 ## 本地生活团购 Java SDK [在线文档](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk)
 
-### [聚合团购核销](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk)`Java`开发工具包，支持包括美团、大众点评、抖音的团购券码核销、团购商品信息查询。
+### [聚合团购核销](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk)`Java`开发工具包（同时也支持HTTP协议调用接口），支持包括美团、大众点评、抖音、快手的团购券码核销、团购商品信息查询。
 
 ### 重要信息
 1. 商务合作洽谈请联系微信`18201986514`（在微信里自行搜索并添加好友，请注明来意） 或点击[【联系作者】](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk)
