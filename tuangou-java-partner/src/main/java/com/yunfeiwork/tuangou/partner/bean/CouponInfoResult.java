@@ -20,6 +20,16 @@ public class CouponInfoResult implements Serializable {
      * 团购券码
      */
     private String receiptCode;
+
+    /**
+     * 券码渠道，买单-1004
+     */
+    private Integer receiptChannel;
+
+    /**
+     * 券过期时间，返回的是毫秒时间戳，示例：1730908799000
+     */
+    private Long receiptEndDate;
     /**
      * 已验证的团购券码
      */
@@ -52,6 +62,9 @@ public class CouponInfoResult implements Serializable {
     private Integer payAmount;
     /**
      * 订单ID 示例：4962000011402066331
+     * 注意：
+     * 1、新版授权后美团服务零售（到店综合）类在查券时不返回orderId，只有验券成功后才返回；
+     * 2、美团餐饮切换为新版接口后不再返回orderId，如需获取orderId请在券码核销完成后调用查询团购订单结算扩展明细接口
      */
     private String orderId;
     /**
@@ -76,7 +89,43 @@ public class CouponInfoResult implements Serializable {
      * 验券的结果信息
      */
     private List<ReceiptConsumeResult> result;
+    /**
+     * 是否是预订订单
+     */
+    private Boolean isCommonbookOrder;
+    /**
+     * C端顾客实际支付订单总金额 2025-01-14 新增
+     */
+    private Integer totalAmount;
 
+    /**
+     * 抖音平台优惠金额 2026-02-04 新增
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Integer platformDiscountAmount;
+
+    /**
+     * 补贴金额（平台分摊）
+     */
+    private String platformAmount;
+
+    /**
+     * 补贴金额（商户分摊）
+     */
+    private String merchantAmount;
+
+    /**
+     * 验券准备接口返回原始数据
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Object prepareResponse;
+
+    /**
+     * 核销券码
+     * 核销券码 原始数据
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Object consumeResponse;
 
     /**
      * 券码核销完成的结果信息
@@ -87,6 +136,7 @@ public class CouponInfoResult implements Serializable {
     public static class ReceiptConsumeResult {
         /**
          * 订单ID
+         * 注意：新版授权后美团服务零售（到店综合）类、到店餐饮门店在查券时不返回orderId，只有验券成功后才返回
          */
         private String orderId;
         /**
@@ -130,6 +180,16 @@ public class CouponInfoResult implements Serializable {
          */
         private List<TuangouPaymentDetailSub> paymentDetail;
 
+        /**
+         * 商品项ID
+         */
+        private Long productItemId;
+
+        /**
+         * 团购次卡标识，默认false，暂无业务含义
+         */
+        private Boolean tgTimesCardFlag;
+
         @Data
         @EqualsAndHashCode(callSuper = false)
         public static class TuangouPaymentDetailSub {
@@ -145,7 +205,7 @@ public class CouponInfoResult implements Serializable {
              * 8：商户抵用券
              * 10：C端美团支付
              * 12：优惠代码
-             * 15：美团立减
+             * 15：美团立减 or（抖音立减）
              * 17：商家立减
              * 18：美团商家立减
              * 21：次卡

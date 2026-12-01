@@ -81,5 +81,14 @@ public class OpPoiInfoResult implements Serializable {
          * 账号ID
          */
         private String accountId;
+        /**
+         * 是否自动续期（新版授权），true 表示云飞API侧会为门店自动续期授权；
+         * 为 true 时 expiresIn、expiresTime 为了兼容老版本默认返回 30 天，无需额外关注
+         */
+        private Boolean autoRenew;
+        /**
+         * 平台门店与云飞侧门店绑定关系：0=未绑定 1=已绑定
+         */
+        private Integer bindStatus;
     }
 }

@@ -10,7 +10,10 @@ import com.yunfeiwork.tuangou.common.error.PartnerRuntimeException;
 import com.yunfeiwork.tuangou.common.util.http.RequestExecutor;
 import com.yunfeiwork.tuangou.common.util.http.RequestHttp;
 import com.yunfeiwork.tuangou.common.util.http.SimplePostRequestExecutor;
+import com.yunfeiwork.tuangou.partner.api.PartnerAppConfigService;
 import com.yunfeiwork.tuangou.partner.api.PartnerBizService;
+import com.yunfeiwork.tuangou.partner.api.PartnerBookingService;
+import com.yunfeiwork.tuangou.partner.api.PartnerOrderService;
 import com.yunfeiwork.tuangou.partner.api.PartnerService;
 import com.yunfeiwork.tuangou.partner.config.PartnerConfig;
 import com.yunfeiwork.tuangou.partner.util.PartnerConfigHolder;
@@ -40,6 +43,12 @@ public abstract class BasePartnerServiceImpl<H, P> implements PartnerService, Re
     private int retrySleepMillis = 1000;
 
     private final PartnerBizService partnerBizService = new PartnerBizServiceImpl(this);
+
+    private final PartnerOrderService partnerOrderService = new PartnerOrderServiceImpl(this);
+
+    private final PartnerAppConfigService partnerAppConfigService = new PartnerAppConfigServiceImpl(this);
+
+    private final PartnerBookingService partnerBookingService = new PartnerBookingServiceImpl(this);
 
 
     @Override
@@ -195,6 +204,21 @@ public abstract class BasePartnerServiceImpl<H, P> implements PartnerService, Re
     @Override
     public PartnerBizService getPartnerBizService() {
         return this.partnerBizService;
+    }
+
+    @Override
+    public PartnerOrderService getPartnerOrderService() {
+        return this.partnerOrderService;
+    }
+
+    @Override
+    public PartnerAppConfigService getPartnerAppConfigService() {
+        return this.partnerAppConfigService;
+    }
+
+    @Override
+    public PartnerBookingService getPartnerBookingService() {
+        return this.partnerBookingService;
     }
 
     @Override

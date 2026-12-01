@@ -73,6 +73,6 @@ public class AppBindMeituanShop implements Serializable {
     }
 
     public static AppBindMeituanShop ddcyShop(String mtAccountId, String mtAccountName, String mtShopId, String dpShopId, String name, String address, String cityName) {
-        return new AppBindMeituanShop(mtAccountId, mtAccountName, mtShopId, dpShopId, name, address, cityName, SysConstants.BusinessType.DDZH);
+        return new AppBindMeituanShop(mtAccountId, mtAccountName, mtShopId, dpShopId, name, address, cityName, SysConstants.BusinessType.DDCY);
     }
 }

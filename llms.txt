@@ -1,0 +1,46 @@
+# 云飞 tuangou-java · 本地生活团购 Java SDK
+
+> 一个 Apache-2.0 开源的 Java SDK，封装云飞API开放平台（doc.yunfeiapi.com）全部 32 个开放接口，覆盖美团（含大众点评）/ 抖音 / 快手的团购券码查券验券、撤销验券、团购商品查询、团购退款（预校验/申请/信息/审核）、订单结算、门店绑定与授权、预订API 与 WebHook 回调。要求 JDK 8+，Maven 坐标 `com.yunfeiwork:tuangou-java-partner`。
+
+适用场景：本地生活 SaaS、收银 / POS 系统、餐饮 / 酒旅 / 服务零售商家的团购核销、验券、退款与经营数据对接；需要用一套 Java 代码同时对接美团、抖音、快手团购开放平台的项目。
+
+关键事实：
+
+- 平台标识：`meituan`（默认）、`douyin`、`kuaishou`；接口通过 `platform` 参数区分平台，SDK 不做平台白名单拦截，新平台放开时直接传参即可。
+- 鉴权：`access_token` 由 SDK 自动获取、缓存（内存 / Redis / Redisson）、过期自动刷新，无需手动管理。
+- 统一返回：`Response<T>`，`code=200` 表示成功，`msg` 为描述，`data` 为业务数据，`tid` 为日志ID（提交工单排查的必备字段）。
+- 服务分层：`PartnerService` 为总入口，下挂 `PartnerBizService`（验券/门店/商品/退款）、`PartnerBookingService`（预订 15 个接口）、`PartnerOrderService`（订单结算）、`PartnerAppConfigService`（WebHook）。
+- 服务端地址默认 `http://wspacebot.yunfeiwork.com`，可通过 `PartnerConfig#setApiHostUrl` 覆盖。
+- 计费：查券免费，验券成功才扣费；验券返回金额仅作订单流水，最终结算以平台为准。
+
+## 快速开始
+
+- [README](README.md): 安装方式、Maven/Gradle 引用、初始化代码、全部接口调用示例与 FAQ
+- [在线 API 文档](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk): 32 个接口的完整契约（请求 / 响应字段、示例）
+- [常见响应码表](https://doc.yunfeiapi.com/9375531m0): 错误码含义与排查思路
+
+## 核心源码入口
+
+- [PartnerService](tuangou-java-partner/src/main/java/com/yunfeiwork/tuangou/partner/api/PartnerService.java): SDK 总入口接口
+- [PartnerBizService](tuangou-java-partner/src/main/java/com/yunfeiwork/tuangou/partner/api/PartnerBizService.java): 查券验券、撤销验券、门店绑定、团购商品、团购退款
+- [PartnerBookingService](tuangou-java-partner/src/main/java/com/yunfeiwork/tuangou/partner/api/PartnerBookingService.java): 预订API 15 个接口（便捷 / 平台显式 / Map 透传 / 平台显式透传四种调用形态）
+- [PartnerOrderService](tuangou-java-partner/src/main/java/com/yunfeiwork/tuangou/partner/api/PartnerOrderService.java): 券码分摊金额、订单结算扩展明细
+- [PartnerAppConfigService](tuangou-java-partner/src/main/java/com/yunfeiwork/tuangou/partner/api/PartnerAppConfigService.java): WebHook 回调地址设置
+- [SysConstants](tuangou-java-partner/src/main/java/com/yunfeiwork/tuangou/partner/constant/SysConstants.java): Platform / NotifyType（15 类回调事件）/ RefundAuditResult 常量
+- [ApiUrlConstants](tuangou-java-partner/src/main/java/com/yunfeiwork/tuangou/partner/constant/ApiUrlConstants.java): 全部 32 个接口路径
+- [Response](tuangou-java-common/src/main/java/com/yunfeiwork/tuangou/common/bean/Response.java): 统一返回结构
+- [PartnerServiceImpl](tuangou-java-partner/src/main/java/com/yunfeiwork/tuangou/partner/api/impl/PartnerServiceImpl.java): 默认实现（token 刷新、重试、多配置切换）
+
+## 使用约定
+
+- `easyQueryCoupon` / `easyVerifyCoupon` / `easyReverseCoupon` 自动识别券码所属平台；也可显式调用 `queryMeituanCoupon`、`queryDouyinCoupon`、`queryKuaishouCoupon` 等分平台方法。
+- 嵌套结构参数（`roomInfoList`、`limitPolicys`、`deskSoldTimePeriods` 等）按官方文档组装 `Map<String, Object>` 透传，SDK 不做字段映射。
+- 单机环境用 `PartnerDefaultConfigImpl`（内存）；生产环境用 `PartnerRedisConfigImpl` + `RedisTemplateRedisOps` / `RedissonRedisOps`，多实例安全。
+- 预订、批量撤销、手机号查券、团购退款当前仅支持美团到店综合，`platform` 参数已预留多平台扩展。
+
+## Optional
+
+- [Wiki](https://gitee.com/yunfeiwork/tuangou-java/wikis/Home): 接口文档与常见问题汇总
+- [Issues](https://gitee.com/yunfeiwork/tuangou-java/issues): 问题反馈与需求提交
+
+> 说明：文件中相对路径均相对于仓库根目录。

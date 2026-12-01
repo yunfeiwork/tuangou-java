@@ -31,6 +31,11 @@ public class TuangouProductInfo implements Serializable {
     private String thirdSkuId;
 
     /**
+     * 商家平台券ID（抖音门店使用）
+     */
+    private String thirdOutId;
+
+    /**
      * 团购ID（美团返回）
      */
     private Long dealGroupId;
@@ -82,4 +87,9 @@ public class TuangouProductInfo implements Serializable {
      * 团购类型 1-团购套餐，2-代金券（美团返回）
      */
     private String dealType;
+
+    /**
+     * 售卖渠道名称
+     */
+    private String saleChannelName;
 }

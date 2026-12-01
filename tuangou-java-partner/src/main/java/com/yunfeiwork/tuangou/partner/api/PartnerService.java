@@ -36,6 +36,27 @@ public interface PartnerService extends HttpService {
     PartnerBizService getPartnerBizService();
 
     /**
+     * 获取订单服务相关接口.
+     *
+     * @return 订单服务
+     */
+    PartnerOrderService getPartnerOrderService();
+
+    /**
+     * 获取应用配置相关接口.
+     *
+     * @return 应用配置服务
+     */
+    PartnerAppConfigService getPartnerAppConfigService();
+
+    /**
+     * 获取预订API相关接口.
+     *
+     * @return 预订服务
+     */
+    PartnerBookingService getPartnerBookingService();
+
+    /**
      * 注入 {@link PartnerConfig} 的实现.
      *
      * @param partnerConfig config
