@@ -33,3 +33,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### 文章稿（营销物料，不入库） ###
+/articles/
