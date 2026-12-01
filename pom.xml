@@ -9,7 +9,7 @@
     <version>1.1.0-beta</version>
 
     <name>yunfei-tuangou-java</name>
-    <url>https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk</url>
+    <url>https://yunfeiapi.com/?ref=javasdk</url>
     <description>聚合团购券核销 Java SDK：美团（大众点评）/ 抖音 / 快手 团购券码核销、撤销验券、团购商品查询、团购退款、订单结算、门店绑定、预订 API 与 WebHook 回调</description>
 
     <licenses>
@@ -32,7 +32,7 @@
             <id>yunfeiwork</id>
             <name>云飞科技</name>
             <email>aoyanfei@yunfeiwork.com</email>
-            <url>https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk</url>
+            <url>https://yunfeiapi.com/?ref=javasdk</url>
             <organization>云飞科技</organization>
         </developer>
     </developers>

@@ -16,7 +16,7 @@
 ## 快速开始
 
 - [README](README.md): 安装方式、Maven/Gradle 引用、初始化代码、全部接口调用示例与 FAQ
-- [在线 API 文档](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk): 32 个接口的完整契约（请求 / 响应字段、示例）
+- [在线 API 文档](https://yunfeiapi.com/?ref=javasdk): 32 个接口的完整契约（请求 / 响应字段、示例）
 - [常见响应码表](https://doc.yunfeiapi.com/9375531m0): 错误码含义与排查思路
 
 ## 核心源码入口

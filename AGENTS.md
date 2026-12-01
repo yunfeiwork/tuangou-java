@@ -113,4 +113,4 @@ if (resp.getCode() == 200) {
 - 生产环境用 `PartnerRedisConfigImpl` + `RedisTemplateRedisOps` / `RedissonRedisOps` 管理 token，多实例安全
 - 单机可用 `PartnerDefaultConfigImpl`（纯内存）
 - 查券免费、验券成功才扣费；响应中的 `tid` 是联系技术支持排查的必备字段
-- 完整接口契约以官方文档为准：<https://doc.yunfeiapi.com>（在线入口 <https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk>）
+- 完整接口契约以官方文档为准：<https://doc.yunfeiapi.com>（在线入口 <https://yunfeiapi.com/?ref=javasdk>）

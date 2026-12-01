@@ -3,10 +3,10 @@
 [![JDK](https://img.shields.io/badge/JDK-8%2B-blue.svg)](https://www.oracle.com/java/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Meituan%20%7C%20Douyin%20%7C%20Kuaishou-orange.svg)
-[![Docs](https://img.shields.io/badge/docs-online-blue.svg)](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk)
+[![Docs](https://img.shields.io/badge/docs-online-blue.svg)](https://yunfeiapi.com/?ref=javasdk)
 [![Maven Central](https://img.shields.io/badge/Maven%20Central-1.1.0--beta-blue.svg)](https://central.sonatype.com/artifact/com.yunfeiwork/tuangou-java-partner/1.1.0-beta)
 
-[聚合团购核销](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk) `Java` 开发工具包（同时也支持 HTTP 协议直接调用接口），覆盖美团、大众点评、抖音、快手的团购券码核销、团购商品信息查询、团购退款与预订等本地生活经营场景。
+[聚合团购核销](https://yunfeiapi.com/?ref=javasdk) `Java` 开发工具包（同时也支持 HTTP 协议直接调用接口），覆盖美团、大众点评、抖音、快手的团购券码核销、团购商品信息查询、团购退款与预订等本地生活经营场景。
 
 > **English**: A Java SDK for Meituan (Dianping), Douyin and Kuaishou local-life group-buying open APIs — coupon query & verification, reverse verification, product query, tuangou refund, booking, store binding and WebHook callbacks. Requires JDK 8+. Works with Maven / Gradle, and the underlying HTTP APIs are documented as well.
 
@@ -29,7 +29,7 @@
 | Token 管理 | 内存 / Redis / Redisson 多级存储，自动刷新，内置分布式锁工具 | 全平台 |
 
 ### 重要信息
-1. 商务合作洽谈请联系微信`18201986514`（在微信里自行搜索并添加好友，请注明来意） 或点击[【联系作者】](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk)
+1. 商务合作洽谈请联系微信`18201986514`（在微信里自行搜索并添加好友，请注明来意） 或点击[【联系作者】](https://yunfeiapi.com/?ref=javasdk)
 2. 新手重要提示：本项目仅是一个SDK开发工具包，未提供Web实现，建议使用 `maven` 或 `gradle` 引用本项目即可使用本SDK提供的各种功能
 3. 新手或者Java开发新手提问或新开Issue提问前，请先阅读[【常见问题汇总】](https://gitee.com/yunfeiwork/tuangou-java/wikis/QA)，并确保已查阅过 [【抖音美团团购核销API接口文档】](https://gitee.com/yunfeiwork/tuangou-java/wikis/Home) ，避免浪费大家的宝贵时间；
 
@@ -303,7 +303,7 @@ A：单机环境用 `PartnerDefaultConfigImpl`（纯内存）；生产环境建�
 A：JDK 8。编译期依赖 `lombok`，请在 IDE 中启用 Lombok 插件（IntelliJ IDEA 需开启 Annotation Processing）。
 
 **Q：不想用 SDK，可以直接调 HTTP 接口吗？**
-A：可以。SDK 只是对官方 HTTP 接口的封装（鉴权、token 刷新、重试、错误码处理），接口契约以 [官方文档](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk) 为准。
+A：可以。SDK 只是对官方 HTTP 接口的封装（鉴权、token 刷新、重试、错误码处理），接口契约以 [官方文档](https://yunfeiapi.com/?ref=javasdk) 为准。
 
 ### 已下线接口（不可用）
 
