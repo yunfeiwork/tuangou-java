@@ -82,7 +82,7 @@ mvn clean deploy -P release -DskipTests -s ~/.m2/settings_prod_release.xml
 
 ## 在业务项目中引用本 SDK
 
-坐标（自建 Maven 仓库，`settings.xml` 配置见 README 的 `static/settings_yunfei.xml`）：
+坐标（已发布 Maven Central，可直接引用；国内加速 / 内网环境可用云效制品库，`settings.xml` 配置见 README 的 `static/settings_yunfei.xml`）：
 
 ```xml
 <dependency>

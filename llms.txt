@@ -1,6 +1,6 @@
 # 云飞 tuangou-java · 本地生活团购 Java SDK
 
-> 一个 Apache-2.0 开源的 Java SDK，封装云飞API开放平台（doc.yunfeiapi.com）全部 32 个开放接口，覆盖美团（含大众点评）/ 抖音 / 快手的团购券码查券验券、撤销验券、团购商品查询、团购退款（预校验/申请/信息/审核）、订单结算、门店绑定与授权、预订API 与 WebHook 回调。要求 JDK 8+，Maven 坐标 `com.yunfeiwork:tuangou-java-partner`。
+> 一个 Apache-2.0 开源的 Java SDK，封装云飞API开放平台（doc.yunfeiapi.com）全部 32 个开放接口，覆盖美团（含大众点评）/ 抖音 / 快手的团购券码查券验券、撤销验券、团购商品查询、团购退款（预校验/申请/信息/审核）、订单结算、门店绑定与授权、预订API 与 WebHook 回调。要求 JDK 8+，Maven 坐标 `com.yunfeiwork:tuangou-java-partner`（已发布 Maven Central，可直接引用）。
 
 适用场景：本地生活 SaaS、收银 / POS 系统、餐饮 / 酒旅 / 服务零售商家的团购核销、验券、退款与经营数据对接；需要用一套 Java 代码同时对接美团、抖音、快手团购开放平台的项目。
 

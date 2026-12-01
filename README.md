@@ -4,6 +4,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Meituan%20%7C%20Douyin%20%7C%20Kuaishou-orange.svg)
 [![Docs](https://img.shields.io/badge/docs-online-blue.svg)](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk)
+[![Maven Central](https://img.shields.io/badge/Maven%20Central-1.1.0--beta-blue.svg)](https://central.sonatype.com/artifact/com.yunfeiwork/tuangou-java-partner/1.1.0-beta)
 
 [聚合团购核销](https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk) `Java` 开发工具包（同时也支持 HTTP 协议直接调用接口），覆盖美团、大众点评、抖音、快手的团购券码核销、团购商品信息查询、团购退款与预订等本地生活经营场景。
 
@@ -44,18 +45,31 @@
 
 ### Maven引用方式
 
-[点我查看settings.xml配置](https://gitee.com/yunfeiwork/tuangou-java/blob/master/static/settings_yunfei.xml)
+本 SDK 已发布至 **Maven Central**，无需任何私有仓库配置即可直接引用；国内环境或需内网仓库时可改走云效制品库（Codeup），两者坐标相同。
 
-#### pom.xml
+#### 方式一：Maven Central（推荐，开箱即用）
+
 ```xml
-
 <dependency>
     <groupId>com.yunfeiwork</groupId>
     <artifactId>tuangou-java-partner</artifactId>
     <version>1.1.0-beta</version>
 </dependency>
-
 ```
+
+Gradle：
+
+```groovy
+implementation 'com.yunfeiwork:tuangou-java-partner:1.1.0-beta'
+```
+
+- 中央仓库直达：<https://repo1.maven.org/maven2/com/yunfeiwork/tuangou-java-partner/>
+- Central Portal 页面：<https://central.sonatype.com/artifact/com.yunfeiwork/tuangou-java-partner>
+
+#### 方式二：云效制品库（Codeup，国内加速 / 内网环境）
+
+[点我查看 settings.xml 配置](https://gitee.com/yunfeiwork/tuangou-java/blob/master/static/settings_yunfei.xml)，配置后使用与方式一相同的 Maven 坐标。
+
 ![输入图片说明](/static/img_2.png "屏幕截图")
 
 **配置后可能会出现下载包不成功导致本地仓库有目录缓存的问题，可以尝试删除你们本地maven仓库 com/yunfeiwork 下的相关目录，然后重新 `reload all maven` 你的本地项目即可**
