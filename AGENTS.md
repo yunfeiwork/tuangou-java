@@ -57,7 +57,7 @@ JAVA_HOME=/Users/echo/Library/Java/JavaVirtualMachines/corretto-1.8.0_482/Conten
 <dependency>
     <groupId>com.yunfeiwork</groupId>
     <artifactId>tuangou-java-partner</artifactId>
-    <version>1.0.B</version>
+    <version>1.1.0-beta</version>
 </dependency>
 ```
 

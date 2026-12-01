@@ -32,7 +32,7 @@ public class ApacheSimplePostRequestExecutor extends SimplePostRequestExecutor<C
         if (postEntity != null) {
             StringEntity entity = new StringEntity(postEntity, Consts.UTF_8);
             entity.setContentType("application/json; charset=utf-8");
-            httpPost.setHeader("sdk-version","1.0.B");
+            httpPost.setHeader("sdk-version","1.1.0-beta");
             httpPost.setEntity(entity);
         }
 

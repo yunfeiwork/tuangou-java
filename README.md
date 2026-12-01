@@ -52,7 +52,7 @@
 <dependency>
     <groupId>com.yunfeiwork</groupId>
     <artifactId>tuangou-java-partner</artifactId>
-    <version>1.0.B</version>
+    <version>1.1.0-beta</version>
 </dependency>
 
 ```
