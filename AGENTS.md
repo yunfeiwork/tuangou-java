@@ -49,6 +49,37 @@ JAVA_HOME=/Users/echo/Library/Java/JavaVirtualMachines/corretto-1.8.0_482/Conten
 - 不要删除「已下线接口」相关注释（`ApiUrlConstants` 尾部、README 的已下线表格）
 - 不要用未加 `platform` 空值兜底的写法构造请求体（预订模块统一 `post()` 已处理）
 
+## 发布到 Maven 仓库
+
+发布目标有三处：云效生产仓库、云效客户仓库、Maven Central。settings 统一用 `~/.m2/settings_prod_release.xml`（`servers` 已配好 `2625845-release-H7dL4y`、`tuangou-java`、`central` 三个条目）。
+
+| 仓库 | URL | 用途 |
+|---|---|---|
+| 生产仓库 `2625845-release-H7dL4y` | `packages.aliyun.com/692c1367ccf3499544d9cf5a/maven/2625845-release-h7dl4y` | 团队生产发版 |
+| 客户仓库 `tuangou-java` | `packages.aliyun.com/692c1367ccf3499544d9cf5a/maven/tuangou-java` | 客户拉包（README 的 `static/settings_yunfei.xml` 指向此仓库，凭证只读） |
+| Maven Central | `central.sonatype.com`（namespace `com.yunfeiwork`） | 开源分发 |
+
+云效发布**不能直接 `mvn deploy`**（会被 `central-publishing-maven-plugin` 接管上传 Central，`-Dcentral.publishing.skip=true` 无效），统一用 `package deploy:deploy` 直调 goal：
+
+```bash
+# 发布到生产仓库（settings 的 rdc profile 默认目标）
+mvn clean package deploy:deploy -DskipTests -Dmaven.deploy.skip=false -s ~/.m2/settings_prod_release.xml
+
+# 发布到客户仓库（覆盖部署目标为 tuangou-java 仓库）
+mvn clean package deploy:deploy -rf :tuangou-java-common -DskipTests -Dmaven.deploy.skip=false \
+  -s ~/.m2/settings_prod_release.xml \
+  "-DaltReleaseDeploymentRepository=tuangou-java::default::https://packages.aliyun.com/692c1367ccf3499544d9cf5a/maven/tuangou-java"
+
+# 发布到 Maven Central（需 GPG 签名，会交互输入密钥口令，autoPublish=false 后到 Portal 点 Publish）
+mvn clean deploy -P release -DskipTests -s ~/.m2/settings_prod_release.xml
+```
+
+注意：
+
+- 云效 release 仓库**不可覆盖**：同一版本重复发布报 409，首次发布新版本不要加 `-rf`；若 root pom 已上传成功（或需断点续传），再用 `-rf :tuangou-java-common` 跳过已传模块
+- 客户仓库发布用生产账号（`settings_prod_release.xml` 中 `tuangou-java` server 条目）；`settings_yunfei.xml` 里的是客户只读凭证，上传会 403
+- Central 发布前先 `-DskipTests` 打包验证；`1.1.0-beta` 等已发布版本不可重发，只能发新版本号
+
 ## 在业务项目中引用本 SDK
 
 坐标（自建 Maven 仓库，`settings.xml` 配置见 README 的 `static/settings_yunfei.xml`）：

@@ -10,13 +10,30 @@
 
     <name>yunfei-tuangou-java</name>
     <url>https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk</url>
-    <description>聚合团购券核销 Java SDK</description>
+    <description>聚合团购券核销 Java SDK：美团（大众点评）/ 抖音 / 快手 团购券码核销、撤销验券、团购商品查询、团购退款、订单结算、门店绑定、预订 API 与 WebHook 回调</description>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <scm>
+        <connection>scm:git:git@github.com:yunfeiwork/tuangou-java.git</connection>
+        <developerConnection>scm:git:git@github.com:yunfeiwork/tuangou-java.git</developerConnection>
+        <url>https://github.com/yunfeiwork/tuangou-java</url>
+        <tag>HEAD</tag>
+    </scm>
 
     <developers>
         <developer>
+            <id>yunfeiwork</id>
             <name>云飞科技</name>
             <email>aoyanfei@yunfeiwork.com</email>
             <url>https://wspace.yunfeiwork.com/apihub/index.html?channelCode=javasdk</url>
+            <organization>云飞科技</organization>
         </developer>
     </developers>
 
@@ -142,6 +159,19 @@
         </dependencies>
     </dependencyManagement>
 
+    <!-- Maven Central 发布：新项目推荐使用 Sonatype Central Portal（central.sonatype.com），由下方 central-publishing-maven-plugin 接管上传；
+         本段为传统 OSSRH staging 仓库配置，仅在使用 oss.sonatype.org 传统流程时生效 -->
+    <distributionManagement>
+        <snapshotRepository>
+            <id>ossrh</id>
+            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+        </snapshotRepository>
+        <repository>
+            <id>ossrh</id>
+            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+        </repository>
+    </distributionManagement>
+
     <build>
         <plugins>
             <plugin>
@@ -189,6 +219,14 @@
                     <encoding>UTF-8</encoding>
                     <doclint>none</doclint>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -202,7 +240,42 @@
                     <check/>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.8.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>false</autoPublish>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Maven Central 发布签名：mvn clean deploy -P release（需预先配置 GPG 密钥） -->
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.4</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
 </project>
