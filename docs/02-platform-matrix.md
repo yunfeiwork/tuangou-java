@@ -129,4 +129,4 @@ partnerAppConfigService.setNotifyUrl(SysConstants.NotifyType.ORDER_REFUND_PUSH, 
 
 ---
 
-云飞API（团购核销接口）｜上海云飞网络科技工作室
+云飞API团购核销接口｜上海云飞网络科技工作室
