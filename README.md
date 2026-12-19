@@ -10,6 +10,17 @@
 
 > **English**: A Java SDK for Meituan (Dianping), Douyin and Kuaishou local-life group-buying open APIs — coupon query & verification, reverse verification, product query, tuangou refund, booking, store binding and WebHook callbacks. Requires JDK 8+. Works with Maven / Gradle, and the underlying HTTP APIs are documented as well.
 
+### 文档
+
+除本 README 外，按主题拆开的接入文档在 `docs/` 目录：
+
+| 文档 | 讲什么 |
+| --- | --- |
+| [快速开始](docs/01-quickstart.md) | 引依赖、初始化、第一次查券验券、返回结构怎么读 |
+| [平台支持矩阵](docs/02-platform-matrix.md) | 美团 / 大众点评 / 抖音 / 快手各支持哪些能力，撤销与退款限制 |
+| [查券、验券与撤销](docs/03-query-verify-reverse.md) | `type` / `verifyCount` / `platform` 语义，`orderId` 与金额口径，撤销时限 |
+| [错误码、重试与排查](docs/04-errors-and-retry.md) | 业务码含义、SDK 重试策略、用 `tid` 定位问题 |
+
 ### 功能清单
 
 本 SDK 覆盖云飞API开放平台全部 32 个开放接口，按能力分类：
@@ -311,8 +322,8 @@ A：可以。SDK 只是对官方 HTTP 接口的封装（鉴权、token 刷新、
 
 | 接口名称 | 原文档地址 | 状态 |
 | --- | --- | --- |
-| 按券查询待入账账单 | https://doc.yunfeiapi.com/9031834m0 | ❌ 已下线（404） |
-| 单一门店评论数据查询 | https://doc.yunfeiapi.com/9031831m0 | ❌ 已下线（404） |
+| 按券查询待入账账单 | `doc.yunfeiapi.com/9031834m0` | ❌ 已下线（404） |
+| 单一门店评论数据查询 | `doc.yunfeiapi.com/9031831m0` | ❌ 已下线（404） |
 
 > 说明：上述接口曾出现在云飞API官方更新日志中（「单一门店评论数据查询」2025-07-27、「按券查询待入账账单」2025-09-11），当前文档已无法访问，本 SDK 也未提供对应实现。如有相关业务需求，请联系云飞技术支持确认是否有替代接口。
 
