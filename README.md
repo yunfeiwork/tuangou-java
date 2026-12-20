@@ -6,7 +6,7 @@
 [![Docs](https://img.shields.io/badge/docs-online-blue.svg)](https://yunfeiapi.com/?ref=javasdk)
 [![Maven Central](https://img.shields.io/badge/Maven%20Central-1.1.0--beta-blue.svg)](https://central.sonatype.com/artifact/com.yunfeiwork/tuangou-java-partner/1.1.0-beta)
 
-[聚合团购核销](https://yunfeiapi.com/?ref=javasdk) `Java` 开发工具包（同时也支持 HTTP 协议直接调用接口），覆盖美团、大众点评、抖音、快手的团购券码核销、团购商品信息查询、团购退款与预订等本地生活经营场景。
+[云飞API聚合团购核销](https://yunfeiapi.com/?ref=javasdk) `Java` 开发工具包（同时也支持 HTTP 协议直接调用接口），覆盖美团、大众点评、抖音、快手的团购券码核销、团购商品信息查询、团购退款与预订等本地生活经营场景。
 
 > **English**: A Java SDK for Meituan (Dianping), Douyin and Kuaishou local-life group-buying open APIs — coupon query & verification, reverse verification, product query, tuangou refund, booking, store binding and WebHook callbacks. Requires JDK 8+. Works with Maven / Gradle, and the underlying HTTP APIs are documented as well.
 
@@ -23,7 +23,7 @@
 
 ### 功能清单
 
-本 SDK 覆盖云飞API开放平台全部 32 个开放接口，按能力分类：
+本 SDK 覆盖云飞API团购核销开放平台全部 32 个开放接口，按能力分类：
 
 | 能力 | 说明 | 平台支持 |
 | --- | --- | --- |
